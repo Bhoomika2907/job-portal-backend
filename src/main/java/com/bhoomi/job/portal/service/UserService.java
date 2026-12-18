@@ -20,13 +20,14 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
     public UserResponse register(RegisterRequest request){
-        if (userRepository.findByEmail(request.email()) != null) {
-            throw new EmailAlreadyExistsException(request.email());
+        String email = request.email().toLowerCase();
+        if (userRepository.existsByEmail(email)) {
+            throw new EmailAlreadyExistsException(email);
         }
 
         String hashedPassword = passwordEncoder.encode(request.password());
 
-        User user = new User(null, request.name(), request.email(), hashedPassword, request.role());
+        User user = new User(null, request.name(), email, hashedPassword, request.role());
 
         User saved = userRepository.save(user);
 
@@ -34,10 +35,10 @@ public class UserService {
     }
 
     public UserResponse login(LoginRequest request){
-        User user = userRepository.findByEmail(request.email());
-        if(user == null){
-            throw new InvalidCredentialsException();
-        }
+        String email = request.email().toLowerCase();
+        User user = userRepository.findByEmail(email)
+        .orElseThrow(() -> new InvalidCredentialsException() );
+
         if(!passwordEncoder.matches(request.password(),user.getPassword())){
             throw new InvalidCredentialsException();
         }
