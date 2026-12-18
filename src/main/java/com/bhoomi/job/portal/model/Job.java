@@ -2,6 +2,8 @@ package com.bhoomi.job.portal.model;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "jobs")
 public class Job {
@@ -25,9 +27,13 @@ public class Job {
     @Column(columnDefinition = "TEXT")
     private String description;
 
+    @Column(nullable = false)
+    private LocalDateTime postedAt;
+
     protected Job(){}
 
-    public Job(Long id, String company, String title , String location, Integer minExperienceYears , String skills , String description) {
+    public Job(Long id, String company, String title , String location,
+               Integer minExperienceYears , String skills , String description,LocalDateTime postedAt) {
         this.id = id;
         this.company = company;
         this.title = title;
@@ -35,6 +41,7 @@ public class Job {
         this.minExperienceYears = minExperienceYears;
         this.skills = skills;
         this.description = description;
+        this.postedAt = postedAt;
 
     }
 
@@ -64,5 +71,9 @@ public class Job {
 
     public String getDescription() {
         return description;
+    }
+
+    public LocalDateTime getPostedAt() {
+        return postedAt;
     }
 }
