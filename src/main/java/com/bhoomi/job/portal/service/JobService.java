@@ -16,12 +16,8 @@ public class JobService {
         return jobRepository.findAll();
     }
     public Job getJobById(Long id) {
-        Job job = jobRepository.findById(id);
-
-        if (job == null) {
-            throw new RuntimeException("Job not found with id: " + id);
-        }
-        return job;
+        return jobRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Job not found with id: " + id));
     }
 
     public Job createJob(Job job) {
